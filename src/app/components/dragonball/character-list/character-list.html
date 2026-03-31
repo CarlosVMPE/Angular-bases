@@ -1,0 +1,17 @@
+<h3>{{ listName() }}</h3>
+<ul>
+    @for (character of characters(); track character.id; let i = $index) {
+        @if(character.powerLevel > 1000) {
+            <li>
+                <strong [ngClass]="powerClasses(character.powerLevel)">
+                    {{ character.name }} -
+                    Poder: {{ character.powerLevel }}
+                </strong>
+            </li>
+        } @else {
+            <li>
+                <strong>Aquí no hay nadie</strong>
+            </li>
+        }
+    }
+</ul>
